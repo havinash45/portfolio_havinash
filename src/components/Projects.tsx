@@ -6,22 +6,22 @@ import { EASE, RevealText } from './fx';
 import ProjectCard from './ProjectCard';
 
 /**
- * ORIGINALS — on desktop the section pins and scrolls sideways like a title sequence.
+ * PROJECTS — on desktop the section pins and scrolls sideways like a title sequence.
  * On touch / small screens / reduced motion it becomes a native swipe rail.
  */
-export default function Originals({ onOpen }: { onOpen: (p: Project) => void }) {
+export default function Projects({ onOpen }: { onOpen: (p: Project) => void }) {
   const desktop = useDesktop();
   const reduced = useReducedMotionPref();
-  return desktop && !reduced ? <PinnedOriginals onOpen={onOpen} /> : <RailOriginals onOpen={onOpen} />;
+  return desktop && !reduced ? <PinnedProjects onOpen={onOpen} /> : <RailProjects onOpen={onOpen} />;
 }
 
 function Intro() {
   return (
     <div className="flex w-full shrink-0 flex-col justify-center lg:w-[34vw]">
       <p className="mb-3 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-crimson-2">
-        <span className="h-px w-8 bg-crimson-2" /> {projects.length} Originals · {projects[0].year}
+        <span className="h-px w-8 bg-crimson-2" /> {projects.length} Projects · {projects[0].year}
       </p>
-      <RevealText as="h2" text="ORIGINALS" className="font-display text-[clamp(3.5rem,9vw,8rem)] leading-[0.85] text-bone" />
+      <RevealText as="h2" text="PROJECTS" className="font-display text-[clamp(3.5rem,9vw,8rem)] leading-[0.85] text-bone" />
       <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-mist">
         Two productions from the resume — a CNN + Wavelet + PCA plant-disease classifier and a full-stack bus reservation platform. Open any title for the full story.
       </p>
@@ -46,7 +46,7 @@ function Outro() {
   );
 }
 
-function PinnedOriginals({ onOpen }: { onOpen: (p: Project) => void }) {
+function PinnedProjects({ onOpen }: { onOpen: (p: Project) => void }) {
   const wrap = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [dist, setDist] = useState(0);
@@ -86,7 +86,7 @@ function PinnedOriginals({ onOpen }: { onOpen: (p: Project) => void }) {
           <Outro />
         </motion.div>
         <div className="gutter absolute inset-x-0 bottom-8 flex items-center gap-4">
-          <span className="text-[10px] font-bold tracking-[0.3em] text-smoke">ORIGINALS</span>
+          <span className="text-[10px] font-bold tracking-[0.3em] text-smoke">PROJECTS</span>
           <div className="h-[2px] flex-1 overflow-hidden rounded bg-white/10">
             <motion.div className="h-full origin-left bg-crimson" style={{ scaleX: bar }} />
           </div>
@@ -96,7 +96,7 @@ function PinnedOriginals({ onOpen }: { onOpen: (p: Project) => void }) {
   );
 }
 
-function RailOriginals({ onOpen }: { onOpen: (p: Project) => void }) {
+function RailProjects({ onOpen }: { onOpen: (p: Project) => void }) {
   return (
     <div className="py-6">
       <div className="gutter mb-6">

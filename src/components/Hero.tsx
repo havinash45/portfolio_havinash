@@ -39,7 +39,7 @@ export default function Hero({ onPlay, onResume }: { onPlay: () => void; onResum
   const meta = [
     education[0].period,
     'B.Tech CSE',
-    `${projects.length} Originals`,
+    `${projects.length} Projects`,
     `${certifications.length} Certifications`,
   ];
 
@@ -158,7 +158,7 @@ export default function Hero({ onPlay, onResume }: { onPlay: () => void; onResum
           <Magnetic>
             <button
               type="button"
-              onClick={() => scrollTo('#originals')}
+              onClick={() => scrollTo('#projects')}
               className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8"
             >
               <span className="text-xl leading-none">＋</span> My Work

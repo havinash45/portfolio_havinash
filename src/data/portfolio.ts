@@ -11,7 +11,7 @@ export const profile = {
   firstName: 'HAVINASH',
   seriesTag: 'SUNKARA',
   /** Fictional studio card label. */
-  originalLabel: 'A HAVINASH ORIGINAL',
+  projectLabel: 'A HAVINASH PROJECT',
   role: 'Python Full Stack & AI/ML Developer',
   tagline: ['Python Full Stack', 'AI / ML', 'Fresher'],
   intro:
@@ -498,7 +498,7 @@ export const seasons: Season[] = [
   },
   {
     number: 4,
-    title: 'Originals & Next Chapter',
+    title: 'Projects & Next Chapter',
     period: '2025 – Now',
     synopsis: 'Real-world Python Full-Stack and AI/ML projects, intensive 360 Digrii training, and stepping into entry-level engineering roles.',
     episodes: [
@@ -573,7 +573,7 @@ export const introSlides: IntroSlide[] = [
   },
   {
     kicker: 'Projects',
-    title: 'Two Originals',
+    title: 'Two Projects',
     lines: [
       'Plant Leaf Identification AI — 92% accuracy via CNN, Wavelet & PCA',
       'Bus Ticket Booking System — Relational SQL, REST APIs & Auth',
@@ -591,14 +591,14 @@ export const introSlides: IntroSlide[] = [
   },
 ];
 
-export type SectionId = 'about' | 'journey' | 'originals' | 'picks' | 'skills' | 'moments' | 'story';
+export type SectionId = 'about' | 'journey' | 'projects' | 'picks' | 'skills' | 'moments' | 'story';
 
-export const sectionOrder: SectionId[] = ['about', 'journey', 'originals', 'picks', 'skills', 'moments', 'story'];
+export const sectionOrder: SectionId[] = ['about', 'journey', 'projects', 'picks', 'skills', 'moments', 'story'];
 
 export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: string; palette: Palette }> = {
   about: { nav: 'About', card: 'About Me', meta: 'The Pilot • Education & training', palette: violet },
   journey: { nav: 'Journey', card: 'My Journey', meta: `${seasons.length} Seasons • ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`, palette: amber },
-  originals: { nav: 'Originals', card: 'My Projects', meta: `${projects.length} Originals • Python & AI/ML`, palette: crimson },
+  projects: { nav: 'Projects', card: 'My Projects', meta: `${projects.length} Projects • Python & AI/ML`, palette: crimson },
   picks: { nav: 'Top Picks', card: 'Top Picks', meta: 'Top 10 from the resume', palette: jade },
   skills: { nav: 'Skills', card: 'My Skills', meta: `${skillCategories.length} Categories`, palette: ocean },
   moments: { nav: 'Moments', card: 'My Credentials', meta: `${achievements.length} Highlights • ${certifications.length} Certifications`, palette: crimson },

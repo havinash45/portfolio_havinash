@@ -9,7 +9,7 @@ import ContinueWatching from './components/ContinueWatching';
 import Scene from './components/Scene';
 import About from './components/About';
 import Seasons from './components/Seasons';
-import Originals from './components/Originals';
+import Projects from './components/Projects';
 import TopPicks from './components/TopPicks';
 import Skills from './components/Skills';
 import Achievements from './components/Achievements';
@@ -42,7 +42,7 @@ function Series() {
   const sections: Record<SectionId, ReactNode> = {
     about: <About />,
     journey: <Seasons />,
-    originals: <Originals onOpen={setProject} />,
+    projects: <Projects onOpen={setProject} />,
     picks: <TopPicks />,
     skills: <Skills />,
     moments: <Achievements />,
@@ -60,7 +60,7 @@ function Series() {
           <Hero onPlay={() => setPlaying(true)} onResume={() => setResumeOpen(true)} />
           <ContinueWatching order={sectionOrder} />
           {sectionOrder.map((id) => (
-            <Scene key={id} id={id} className={id === 'originals' ? '!py-0 sm:!py-0' : ''}>
+            <Scene key={id} id={id} className={id === 'projects' ? '!py-0 sm:!py-0' : ''}>
               {sections[id]}
             </Scene>
           ))}
