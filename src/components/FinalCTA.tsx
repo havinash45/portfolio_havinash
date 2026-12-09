@@ -14,7 +14,6 @@ export default function FinalCTA() {
   const opacity = useTransform(scrollYProgress, [0.1, 0.9], [0, 1]);
 
   const ctas = [
-    { label: "Let's Build", href: `${profile.links.gmail}&su=${encodeURIComponent("Let's build something")}`, primary: true, cursor: 'play' },
     { label: 'LinkedIn', href: profile.links.linkedin, cursor: 'link' },
     { label: 'GitHub', href: profile.links.github, cursor: 'link' },
     { label: 'Email', href: profile.links.gmail, cursor: 'link' },
@@ -75,13 +74,10 @@ export default function FinalCTA() {
                 target="_blank"
                 rel="noreferrer"
                 data-cursor={c.cursor}
-                className={`flex min-h-12 items-center gap-2 rounded-full px-7 text-sm font-bold tracking-[0.12em] transition ${
-                  c.primary ? 'bg-crimson text-white shadow-[0_0_50px_rgba(229,19,43,0.5)] hover:bg-crimson-2' : 'border border-white/25 text-bone hover:border-bone hover:bg-white/10'
-                }`}
+                className="flex min-h-12 items-center gap-2 rounded-full border border-white/25 px-7 text-sm font-bold tracking-[0.12em] text-bone transition hover:border-bone hover:bg-white/10"
               >
-                {c.primary && <span>▶</span>}
                 {c.label.toUpperCase()}
-                {!c.primary && <span className="text-mist">↗</span>}
+                <span className="text-mist">↗</span>
               </a>
             </Magnetic>
           </motion.div>

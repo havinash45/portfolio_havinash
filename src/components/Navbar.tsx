@@ -65,13 +65,6 @@ export default function Navbar({ order }: { order: SectionId[] }) {
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => go('contact')}
-            className="hidden rounded-full border border-white/15 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-bone transition hover:border-crimson-2 hover:text-crimson-2 sm:block"
-          >
-            LET&apos;S BUILD
-          </button>
-          <button
-            type="button"
             onClick={() => go('about')}
             aria-label={`About ${profile.displayName}`}
             className="relative block h-8 w-8 overflow-hidden rounded-md ring-1 ring-white/15 transition hover:ring-crimson-2"
@@ -102,7 +95,7 @@ export default function Navbar({ order }: { order: SectionId[] }) {
             exit={{ clipPath: 'inset(0 0 100% 0)' }}
             transition={{ duration: 0.45, ease: EASE }}
           >
-            {[{ id: 'top', label: 'Home' }, ...order.map((id) => ({ id, label: sectionMeta[id].nav })), { id: 'contact', label: "Let's Build" }].map((l, i) => (
+            {[{ id: 'top', label: 'Home' }, ...order.map((id) => ({ id, label: sectionMeta[id].nav }))].map((l, i) => (
               <motion.button
                 key={l.id}
                 type="button"
